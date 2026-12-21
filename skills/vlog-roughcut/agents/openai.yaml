@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vlog 粗剪"
+  short_description: "从我的影像库或本次素材里选镜头，按你的想法剪出可继续修改的短片"
+  default_prompt: "用 $vlog-roughcut 从我的影像库里选出上次旅行的精彩镜头，剪一版有生活趣味的短片。"

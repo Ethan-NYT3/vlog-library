@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src frame: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>我的影像库</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="cameras.js"></script>
+<script defer src="handoff.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="frame">
+<aside id="sidebar">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 36 36" fill="none"><rect x="1.5" y="3.5" width="33" height="29" rx="7" stroke="#ffecd2" stroke-width="2"/><circle cx="24" cy="12" r="5.5" fill="#ffc77d"/><path d="M3 25L12 13L24 31H8Q3 30 3 25Z" fill="#82b99f"/><path d="M3 29L22 18L33 25L31 30L26 31H7Z" fill="#ffecd2"/></svg><div>我的影像库<small>FILM LIBRARY</small></div></div>
+<button class="primary wide" data-a="import" id="bring">＋　导入素材</button>
+<nav id="nav"></nav>
+<div class="section-label">拍摄事件<button title="合并同次出行或重命名" data-a="organize">整理</button></div>
+<div id="events"></div>
+<div id="foot"></div>
+</aside>
+<main>
+<header>
+<label id="searchbar"><span data-ico="search"></span><input id="q" type="search" autocomplete="off" placeholder="搜索日期、场景、事件或备注，试试「今年的公路」" aria-label="搜索影像"><kbd>⌘ F</kbd></label>
+<button class="quiet" title="刷新 ⌘R" data-a="refresh" data-ico="refresh"></button>
+<button class="soft" data-a="handoff" id="make" title="交给粗剪 ⌘J"><span data-ico="handoff"></span>交给粗剪</button>
+</header>
+<div id="filters"></div>
+<div id="panels">
+<section id="scroll"><div id="page"><div class="empty">正在打开本地影像库…</div></div></section>
+<section id="detail" hidden></section>
+</div>
+<div id="bulk" hidden></div>
+</main>
+</div>
+<dialog id="dialog"></dialog>
+<div id="working" hidden><div class="progress"><div id="workTitle"></div><progress id="meter"></progress><button class="quiet" data-a="stop">停止任务</button></div></div>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

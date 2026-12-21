@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleIdentifier</key><string>local.film.PersonalLibrary</string>
+<key>CFBundleDisplayName</key><string>我的影像库</string>
+<key>CFBundleName</key><string>我的影像库</string>
+<key>CFBundleExecutable</key><string>FilmLibrary</string>
+<key>CFBundleIconFile</key><string>FilmLibrary</string>
+<key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.2.0</string>
+<key>CFBundleVersion</key><string>3</string>
+<key>LSMinimumSystemVersion</key><string>15.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPhotoLibraryUsageDescription</key><string>按你指定的日期读取「照片」里的原始影片或照片，归档到 Mac 本地。不会改动或删除图库内容。</string>
+<key>NSRemovableVolumesUsageDescription</key><string>读取你连接的 DJI Nano、Pocket、Action 或其他相机存储卡，把新素材校验后保存到本机。</string>
+</dict>
+</plist>
