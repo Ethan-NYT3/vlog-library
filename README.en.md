@@ -1,57 +1,80 @@
-# Vlog Library · 我的影像库
+# Vlog Library
 
-[简体中文](README.md) · [Usage guide in Chinese](docs/guide.md) · [Contributing](CONTRIBUTING.md) · [Privacy](SECURITY.md)
+**One local Mac library for iPhone and DJI footage from the same trip.**
 
-Organize iPhone, camera and disk footage together on a Mac. Import originals into events, find duplicates by SHA-256, keep manual picks, and trace a finished movie back to the shots it used. The app works on its own. The optional [vlog-roughcut skill](skills/vlog-roughcut/SKILL.md) selects and sequences shots from an explicit handoff. The library stores the plan and handles rendering or registration of the finished MP4.
+[简体中文](README.md) · [Try the demo](#try-eight-shots) · [Optional editing skill](skills/vlog-roughcut/SKILL.md) · [Apache-2.0](LICENSE)
 
-## Build
+![Vlog Library showing eight locally generated travel scenes from four example devices, grouped by shooting date](docs/previews/library.png)
 
-Use macOS 15 or newer and Command Line Tools with macOS SDK 15 or newer. The app interface and skill instructions are in Simplified Chinese. From a downloaded source tree, run the following commands.
+The same clip can arrive on a camera card and again through your phone. Vlog Library checks the original bytes, keeps a single entry for identical files, and preserves your picks. Find that train by the sea again by date, device or label, and trace it to the cut where you used it.
+
+- **Import** by date from Apple Photos or from mounted cameras, cards and folders. The library verifies copied camera originals with SHA-256.
+- **Select** favorites, alternates and rejects. Correct device labels in bulk without moving the originals.
+- **Hand off** an explicit selection to the optional `vlog-roughcut` skill. The app stores drafts, shot lists and movie versions linked to their sources.
+
+## Try eight shots
+
+Use **macOS 15 or newer** and Command Line Tools with macOS SDK 15 or newer. If needed, run `xcode-select --install` and finish the installation first. The app interface and skill instructions are in Simplified Chinese.
 
 ```sh
-# Run xcode-select --install first if you need the developer tools.
+git clone https://github.com/Ethan-NYT3/vlog-library.git
+cd vlog-library
+zsh demo.sh
+```
+
+The demo draws and imports five clips, three stills and one duplicate on your Mac. Eight unique items remain. You can reproduce the screenshot without a camera, Photos permission, FFmpeg or an AI account.
+
+Choose **我的精选** (Favorites), then **交给粗剪** (Hand off). Check that only the sailboat, train and mountain lake are selected. Try searching for `灯塔` (lighthouse) or filtering by device. The demo uses a disposable directory under `.build`. Keep your originals elsewhere and quit with `⌘ Q`.
+
+<details>
+<summary>See the three-shot handoff</summary>
+
+![The handoff dialog shows exactly three selected video clips and their camera families](docs/previews/handoff.png)
+
+A local receipt records the selected IDs. Creating it sends nothing to a chat. With the optional skill installed on the same Mac, specify the receipt code when asking for a draft. [Handoff examples in Chinese](skills/vlog-roughcut/references/library.md)
+
+</details>
+
+## Bring in your own footage
+
+Run these commands in the checkout to build and open the regular app. The default library is `~/Movies/我的影像库`.
+
+```sh
 zsh build.sh
 open "./我的影像库.app"
 ```
 
-The build is locally signed. You may need to grant Photos access again after rebuilding. No cloud account or AI assistant is required to use the library.
-
-- Import and catalog functions use native frameworks. Optional ffprobe improves model detection for some QuickTime files.
-- Movie export requires Python 3 and FFmpeg with ffprobe, libx264, AAC and scale filter support for `reset_sar`. FFmpeg 8 is recommended. With Homebrew, use `brew install python ffmpeg`.
-- The skill requires Python 3.9+. Contact sheets use Pillow. Video frame extraction uses FFmpeg.
-- Run `python3 -B Scripts/doctor.py` to check capabilities. Run `zsh Tests/run.sh` with Python 3.11+, libx265 and an active graphical session to test against generated fixtures.
-
-## Bring in footage
-
-Choose **导入素材** (Import) and assign the same event name to related batches.
+Choose **导入素材** (Import). Give related batches the same event name.
 
 | Source | Workflow |
 | --- | --- |
-| iPhone 照片 | Set both dates and preview the count. By default the app takes videos whose names start with `IMG_`. PhotoKit may download originals from iCloud |
-| DJI 相机 | Connect a Pocket, Action or Nano in file transfer mode, or use a card reader. Select the mounted volume containing `DCIM`. Preview the count before copying |
-| 本地文件夹 | Pick a folder from another camera or drive. Set a device name. Disable reference mode for removable cards or temporary folders |
+| iPhone / iCloud Photos | Grant Photos permission, set the date range and preview the count. The default filter takes videos beginning with `IMG_`. PhotoKit may download originals from iCloud |
+| DJI Pocket, Action or Nano | Use USB file transfer mode or a card reader. Select the mounted volume containing `DCIM`. Preview the count before copying. For custom prefixes, verify the source before including other names |
+| Other cameras or disks | Choose 本地文件夹 (Local folder) and an optional device name. Disable reference mode for removable media or temporary folders. Back up originals separately |
 
-Camera discovery requires a locally mounted filesystem. Default name filters cover DJI and OSMO prefixes. Only opt in to other names after checking the source. Ambiguous DJI footage stays under `DJI` until corrected. Pocket and Action tests use simulated cards and metadata. Actual USB availability depends on the model and firmware. See [DJI transfer guidance](https://repair.dji.com/help/content?customId=01700009294&lang=en&paperDocType=ARTICLE&re=US&spaceId=17).
+A `DJI_` filename alone leaves the model unconfirmed. You can correct device labels later. Pocket and Action tests use simulated cards and metadata. Actual USB access depends on the model and firmware. See [DJI transfer guidance](https://repair.dji.com/help/content?customId=01700009294&lang=en&paperDocType=ARTICLE&re=US&spaceId=17).
 
-Supported extensions include MP4, MOV, M4V, JPG, JPEG, HEIC, HEIF, PNG, TIF and TIFF, subject to macOS decoder support. The scanner skips LRF, THM and subtitle sidecars. The app does not implement wireless camera control, RAW development or 360° stitching.
+Supported formats include MP4, MOV, M4V, JPEG, HEIC, HEIF, PNG and TIFF, subject to macOS decoders. The app skips LRF, THM and subtitle sidecars. It does not provide wireless camera control, RAW development or 360° stitching.
 
-## Try a disposable library
+## Optional tools
+
+- Import, manual selection and handoff use native Mac frameworks. Optional ffprobe improves model detection for some QuickTime files.
+- Movie export requires Python 3 and FFmpeg with ffprobe, libx264, AAC and scale filter support for `reset_sar`. FFmpeg 8 is recommended. With Homebrew, use `brew install python ffmpeg`.
+- Use `zsh Scripts/install-skill.sh` to link the optional editing skill into Codex. Existing installations are preserved. The skill needs Python 3.9+. Contact sheets use Pillow and video frame extraction uses FFmpeg.
+- Run `python3 -B Scripts/doctor.py` to check capabilities. Run `zsh Tests/run.sh` with Python 3.11+, libx265 and an active graphical session for the full test suite.
+
+## CLI and privacy
 
 ```sh
 APP="$PWD/我的影像库.app/Contents/MacOS/FilmLibrary"
-DEMO="$(mktemp -d)"
-zsh Tests/generate.sh "$DEMO/card"
-export VLOG_LIBRARY_HOME="$DEMO/library"
-"$APP" dji --folder "$DEMO/card" --count
-"$APP" import --folder "$DEMO/card" --event Walk
-"$APP" verify --hash
-"$APP" --library "$DEMO/library"
+"$APP" help
+"$APP" devices
 ```
 
-The example requires the test dependencies and launches the app with generated media. After quitting, run `unset VLOG_LIBRARY_HOME` in that terminal. Use `"$APP" help` for CLI options. `"$APP" devices` lists mounted camera sources. The default library is `~/Movies/我的影像库`. Use an absolute `VLOG_LIBRARY_HOME` or pass `--library` to choose another location. Set `VLOG_LIBRARY_FFMPEG_DIR` to the absolute directory containing ffmpeg and ffprobe if needed.
+Use an absolute `VLOG_LIBRARY_HOME` or pass `--library` to select a library. Set `VLOG_LIBRARY_FFMPEG_DIR` to the directory containing ffmpeg and ffprobe if needed. To locate a build outside this checkout, set `VLOG_LIBRARY_APP` to the bundle or executable.
 
-Use the optional `zsh Scripts/install-skill.sh` to link the skill into Codex. It leaves an existing installation alone. Pass a handoff code to the skill on the same Mac, or run `python3 skills/vlog-roughcut/scripts/vlog.py find --help`. To locate a build outside this checkout, set `VLOG_LIBRARY_APP` to the app bundle or executable.
+The app is locally signed. Rebuilding may require granting Photos access again. The app has no telemetry or project uploads. Keep originals, project data, receipts and working directories outside this checkout. Review your assistant’s data handling before sharing footage. [Privacy notes](SECURITY.md)
 
-Keep libraries and editing directories outside this repository. Original files, paths, thumbnails, project data and receipts are private. Referenced originals must stay available and need their own backup. Review any assistant's data handling before sharing footage.
+If the library saves you time, please **star the repository**. Tried a real camera? [Share the model and connection result](https://github.com/Ethan-NYT3/vlog-library/issues/new?template=camera.yml), including successful imports. Leave out footage, serial numbers, filenames and local paths.
 
-Licensed under [Apache-2.0](LICENSE), including the patent grant in section 3. External tools are installed separately under their respective licenses. This independent project has no affiliation with Apple or DJI.
+[Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md) · Licensed under [Apache-2.0](LICENSE), including the patent grant in section 3. External tools have their own licenses. This independent project has no affiliation with Apple or DJI.

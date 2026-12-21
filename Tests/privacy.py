@@ -21,6 +21,10 @@ def refused(fn, *args):
 
 def test(tmp):
     data = release.read_sources(BASE)
+    for preview in release.PREVIEWS:
+        refused(release.check_bytes, preview, data[preview] + b"additional private data")
+        refused(release.check_bytes, "docs/previews/another.png", data[preview])
+        refused(release.check_bytes, preview, b"replacement")
     for bad in (
         b"\0binary", b"\xff", b"x" * (512 * 1024 + 1),
         b"/Use" + b"rs/fixture/Documents",
@@ -45,7 +49,7 @@ def test(tmp):
     def git(*args):
         return subprocess.check_output(["git", "-C", root, *args], env=env, stderr=subprocess.PIPE)
     git("init", "-q", "-b", "main")
-    fake = ["outputs/photo.JPG", "context/notes.md", ".env", "private.txt", ".build/cache",
+    fake = ["docs/previews/another.png", ".github/token", "outputs/photo.JPG", "context/notes.md", ".env", "private.txt", ".build/cache",
             "Tests/local.py", "Web/config.js", "Sources/Personal.swift", "skills/local/SKILL.md",
             "work/export.mp4", "release/preview.zip", "private.app/Contents/Info.plist"]
     for name in fake:

@@ -1,15 +1,19 @@
 # Source allowlist. See Scripts/release.py and CONTRIBUTING.md.
 *
+!/.github/
+!/.github/ISSUE_TEMPLATE/
 !/Scripts/
 !/Sources/
 !/Tests/
 !/Web/
 !/docs/
+!/docs/previews/
 !/skills/
 !/skills/vlog-roughcut/
 !/skills/vlog-roughcut/agents/
 !/skills/vlog-roughcut/references/
 !/skills/vlog-roughcut/scripts/
+!/.github/ISSUE_TEMPLATE/camera.yml
 !/.gitignore
 !/CHANGELOG.md
 !/CONTRIBUTING.md
@@ -18,6 +22,7 @@
 !/README.en.md
 !/README.md
 !/SECURITY.md
+!/Scripts/Demo.swift
 !/Scripts/doctor.py
 !/Scripts/icon.swift
 !/Scripts/install-skill.sh
@@ -35,6 +40,7 @@
 !/Sources/Search.swift
 !/Sources/main.swift
 !/Tests/BridgeUI.swift
+!/Tests/DemoUI.swift
 !/Tests/build_ui.sh
 !/Tests/cameras.py
 !/Tests/check_archive.py
@@ -49,7 +55,10 @@
 !/Web/index.html
 !/Web/style.css
 !/build.sh
+!/demo.sh
 !/docs/guide.md
+!/docs/previews/handoff.png
+!/docs/previews/library.png
 !/skills/vlog-roughcut/SKILL.md
 !/skills/vlog-roughcut/agents/openai.yaml
 !/skills/vlog-roughcut/references/library.md

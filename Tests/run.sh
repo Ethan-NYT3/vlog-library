@@ -25,3 +25,7 @@ if [[ "${1:-}" != "--no-ui" ]]; then
     ui=(--ui "$PWD/.build/BridgeUI")
 fi
 python3 Tests/integration.py --app "$app" $ui
+if [[ "${1:-}" != "--no-ui" ]]; then
+    catalog="$(zsh demo.sh --prepare-only | tail -n 1)"
+    .build/BridgeUI --demo "$catalog" "${app:h:h}/Resources"
+fi

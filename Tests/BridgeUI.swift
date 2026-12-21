@@ -16,6 +16,10 @@ struct BridgeUI {
     }
     @MainActor static func test() async throws {
         let args = CommandLine.arguments
+        if args.count == 4 && args[1] == "--demo" {
+            try await demo(URL(fileURLWithPath:args[2]).canonical, resources: URL(fileURLWithPath:args[3]))
+            return
+        }
         guard args.count == 4 else { throw failure("Expected temporary library, resources and snapshots directory") }
         let root = URL(fileURLWithPath:args[1]).canonical
         guard root.deletingLastPathComponent().lastPathComponent.hasPrefix("film-bridge-") else {

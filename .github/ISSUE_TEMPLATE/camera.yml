@@ -1,0 +1,53 @@
+name: "Camera compatibility · 设备兼容性"
+description: "Report what worked or failed with a real camera, card or Photos import. 分享设备导入实测。"
+title: "[Camera] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A successful import is useful too. Please use the model family only.
+        成功和失败都欢迎反馈。请勿粘贴照片、原片、完整日志、文件名、个人路径、序列号或交接编号。
+        This is public. Omit footage, paths, filenames, full logs, serial numbers and handoff codes.
+  - type: input
+    id: device
+    attributes:
+      label: "Camera model or source · 设备型号或来源"
+      placeholder: "Osmo Pocket 3"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: "macOS and app versions · 系统和应用版本"
+      placeholder: "macOS 15, Vlog Library 1.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: "Connection · 连接方式"
+      options:
+        - "USB file transfer · USB 文件传输"
+        - "Card reader · 读卡器"
+        - "Local folder · 本地文件夹"
+        - "Apple Photos · 系统照片"
+        - "Other · 其他"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: "Result · 测试结果"
+      options:
+        - "Imported and verified · 导入与校验通过"
+        - "Detected only · 仅验证识别或计数"
+        - "Source not detected · 无法识别来源"
+        - "Unexpected counts or model · 数量或型号不符"
+        - "Import or verification failed · 导入或校验失败"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "What happened? · 操作和现象"
+      description: "File extensions and default or custom naming are helpful. 请仅描述格式、命名规则与现象。"

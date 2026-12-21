@@ -19,6 +19,10 @@ Tests require a Mac with the build tools, Python 3.11+ and FFmpeg including libx
 
 Please mention the macOS version, synthetic reproduction steps and which checks ran. For a physical camera, report the family, connection type and observed behavior. Omit volume names, serial numbers, file names and raw device logs. See [SECURITY.md](SECURITY.md).
 
+## Demo and previews
+
+`zsh demo.sh --prepare-only` creates original sample videos and stills in a new temporary library. `Tests/run.sh` exercises that library in a native test window and saves candidate previews beside it under `.build`. Review every pixel and the file metadata before changing a preview. Only the two exact PNGs listed in `PREVIEWS` can enter the source package. Never substitute screenshots of a personal catalog.
+
 ## Source boundary
 
 `Scripts/release.py` contains the explicit source list. New files are ignored until listed. For a new public source file, update `FILES`, regenerate the rules, and review the staged paths and content.
@@ -31,6 +35,6 @@ python3 -B Scripts/release.py --index
 git diff --cached --stat
 ```
 
-To prepare a fresh source-only review copy, use `python3 -B Scripts/release.py --stage "$NEW_DIR"` with a new directory. The command refuses an existing destination. It copies the approved UTF-8 files only. It never uploads, includes local Git history, or publishes a repository. The checks catch common mistakes. Before sharing, review content, commit authors, history and any separate release attachments by hand.
+To prepare a fresh source-only review copy, use `python3 -B Scripts/release.py --stage "$NEW_DIR"` with a new directory. The command refuses an existing destination. It copies the approved UTF-8 files and two reviewed screenshots pinned by SHA-256. It never uploads, includes local Git history, or publishes a repository. The checks catch common mistakes. Before sharing, review content, commit authors, history and any separate release attachments by hand.
 
 Contributions are submitted under the project’s [Apache-2.0 license](LICENSE). Keep external tools separate from the source tree. Use synthetic examples that can be generated locally.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Export audited source only. No network, repository creation or publishing."""
 import argparse
+import base64
 import hashlib
 import os
 from pathlib import Path
@@ -12,7 +13,14 @@ import unicodedata
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
+# These two reviewed screenshots are the only non-text inputs. Hash the entire file,
+# including its metadata. A new image or a modified approved image needs review.
+PREVIEWS = {
+    "docs/previews/library.png": "Xzbk5T/My/tfyUTlpH93XhnU+lD6ibKBZ6/NYixzmIM=",
+    "docs/previews/handoff.png": "ffctxgspr3Pjfb6aF+9FlbaMkixB3VtpIe9Cv1flttM=",
+}
 FILES = tuple(sorted("""
+.github/ISSUE_TEMPLATE/camera.yml
 .gitignore
 CHANGELOG.md
 CONTRIBUTING.md
@@ -21,6 +29,7 @@ LICENSE
 README.en.md
 README.md
 SECURITY.md
+Scripts/Demo.swift
 Scripts/doctor.py
 Scripts/icon.swift
 Scripts/install-skill.sh
@@ -38,6 +47,7 @@ Sources/Scenes.swift
 Sources/Search.swift
 Sources/main.swift
 Tests/BridgeUI.swift
+Tests/DemoUI.swift
 Tests/build_ui.sh
 Tests/cameras.py
 Tests/check_archive.py
@@ -52,13 +62,14 @@ Web/handoff.js
 Web/index.html
 Web/style.css
 build.sh
+demo.sh
 docs/guide.md
 skills/vlog-roughcut/SKILL.md
 skills/vlog-roughcut/agents/openai.yaml
 skills/vlog-roughcut/references/library.md
 skills/vlog-roughcut/scripts/board.py
 skills/vlog-roughcut/scripts/vlog.py
-""".split()))
+""".split() + list(PREVIEWS)))
 LICENSE_SHA = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 # Keep patterns generic. Local identities are deliberately absent from this module.
 RULES = {
@@ -80,6 +91,10 @@ def ignore_text():
 
 
 def check_bytes(name, data):
+    if name in PREVIEWS:
+        if hashlib.sha256(data).digest() != base64.b64decode(PREVIEWS[name], validate=True):
+            raise ValueError(f"Unexpected screenshot bytes for {name}")
+        return
     if not data or len(data) > 512 * 1024 or b"\0" in data:
         raise ValueError(f"{name} is empty, binary or too large")
     try:
@@ -163,7 +178,7 @@ def main():
         check_index(ROOT, data)
     if args.stage:
         stage_copy(args.stage, data)
-    print(f"PASS · {len(data)} source files · UTF-8 · Apache-2.0 · privacy checks"
+    print(f"PASS · {len(data)-len(PREVIEWS)} UTF-8 files · {len(PREVIEWS)} approved PNGs · Apache-2.0 · privacy checks"
           + (" · exact Git index" if args.index else ""))
 
 

@@ -1,62 +1,76 @@
-# 我的影像库 · Vlog Library
+# Vlog Library · 我的影像库
 
-[English](README.en.md) · [使用指南](docs/guide.md) · [粗剪交接](skills/vlog-roughcut/references/library.md) · [隐私与安全](SECURITY.md)
+**把 iPhone 和 DJI 拍的同一次旅行，整理到 Mac 上的同一个事件里。**
 
-一款给 Mac 用的本地素材管理工具。把同一次出行的 iPhone、DJI 相机和硬盘素材归入同一个事件，按内容去重，保留原片、人工选片、剪辑方案和成片之间的对应关系。
+[English](README.en.md) · [试用演示](#先用八个镜头试试) · [导入指南](docs/guide.md) · [粗剪 Skill](skills/vlog-roughcut/SKILL.md) · [Apache-2.0](LICENSE)
 
-**先整理，再决定怎么剪。** 应用可以独立运行。选中要交给剪辑助手的素材，生成一张交接单。可选的 [vlog-roughcut Skill](skills/vlog-roughcut/SKILL.md) 负责选镜头、定节奏和编排，应用按明确的方案导出或登记成片。只做归档无需安装 Skill 或登录模型服务。
+![我的影像库实际界面，按拍摄日展示由本机生成的八段旅行素材，含 iPhone、Pocket、Action 和 Nano 示例](docs/previews/library.png)
 
-## 从源码启动
+同一段视频，存储卡上有一份，手机又同步了一份。Vlog Library 按原片内容去重，保留你选过的镜头。下次要用那段傍晚的海边列车，按日期、设备或标签就能找回原片，查看它用在哪一版成片里。
 
-需要 macOS 15 或更新版本、支持 macOS 15 SDK 的 Xcode Command Line Tools。界面为简体中文。下载源码并解压，在项目目录打开终端。
+- **导入**　从 Mac「照片」按日期取原件，或从相机、读卡器和本地文件夹导入。相机复制后用 SHA-256 复核。
+- **挑片**　给镜头打标签，标记精选、备选或拒选。可更正拍摄设备，保留原片位置。
+- **交接**　把选中的素材交给可选的 `vlog-roughcut` Skill。影像库保存草稿、剪辑清单和成片版本，还能找回每段画面的来源。
+
+## 先用八个镜头试试
+
+需要 **macOS 15+** 和带 macOS 15 或更新 SDK 的 Xcode Command Line Tools。尚未安装开发工具时，先运行 `xcode-select --install` 并完成安装。
 
 ```sh
-# 如果还没有开发工具，先运行 xcode-select --install 并完成安装
+git clone https://github.com/Ethan-NYT3/vlog-library.git
+cd vlog-library
+zsh demo.sh
+```
+
+演示在 Mac 上生成 5 段视频、3 张照片和 1 份重复文件，实际导入后留下 8 项。无需连接相机、授权照片、安装 FFmpeg 或配置 AI 账号。上图就是这座演示库。
+
+打开 **我的精选 → 交给粗剪**，确认只选中了帆船、列车和雪山三个镜头。也可以搜「灯塔」或按设备筛选。演示库位于 `.build` 下的独立临时目录，只用于试用。退出用 `⌘ Q`。
+
+<details>
+<summary>查看这三个镜头的交接界面</summary>
+
+![交接前明确列出三条视频、来源和预览，原片留在本机](docs/previews/handoff.png)
+
+交接单在同一台 Mac 上记录所选素材的 ID。生成交接单时不会向任何对话发送内容。安装可选 Skill 后，可以用完整编号指定这批素材，让助手先做一版草稿。[查看交接、续剪和导出示例](skills/vlog-roughcut/references/library.md)
+
+</details>
+
+## 导入自己的素材
+
+在项目目录运行以下命令，打开正式应用。应用界面为简体中文，个人库默认在 `~/Movies/我的影像库`。
+
+```sh
 zsh build.sh
 open "./我的影像库.app"
 ```
 
-应用采用本机临时签名。首次使用「iPhone 照片」时，在应用内授予所需照片权限。重建应用后，macOS 可能再次询问。
+打开「导入素材」，给这趟出行的每一批素材填写同一个事件名。
 
-| 用途 | 额外组件 |
+| 来源 | 怎样导入 |
 | --- | --- |
-| 导入、归档、查找、人工选片、生成交接单 | 无需额外服务。安装 ffprobe 可补充部分 MOV 型号识别 |
+| iPhone / iCloud 照片 | 在应用内授予照片权限，选择起止日期，先查数量。默认取 `IMG_` 开头的视频。存于云端的原件可能需要 iCloud 下载 |
+| DJI Pocket、Action、Nano | 选择 USB 文件传输模式或使用读卡器。Mac 挂载带有 `DCIM` 的卷后，选卷并预查数量。改过文件名前缀时，核对范围后勾选「包含其他文件名」 |
+| 其他相机和硬盘 | 选择「本地文件夹」并填写设备名。固定硬盘可原位引用。对临时目录和存储卡，请取消「只建立索引」并保留原件备份 |
+
+只有 `DJI_` 前缀时会保留通用 DJI 标签，确认型号后可批量更正。Pocket 和 Action 的测试使用模拟卡与合成元数据。实际连接取决于机型、固件和挂载方式。参见 [DJI 导出指引](https://repair.dji.com/help/content?customId=01700009294&lang=en&paperDocType=ARTICLE&re=US&spaceId=17) 和 [Pocket 3 常见问题](https://www.dji.com/osmo-pocket-3/faq)。
+
+支持 MP4、MOV、M4V、JPEG、HEIC、HEIF、PNG、TIFF 等常见格式，解码取决于 macOS。跳过 LRF、THM、SRT 等伴随文件。需要无线传输、RAW 冲洗或全景拼接时请另用相应工具。
+
+## 按需安装
+
+| 用途 | 依赖 |
+| --- | --- |
+| 导入、归档、查找、人工选片、生成交接单 | 使用 macOS 原生框架。可选 ffprobe 补充部分 MOV 型号识别 |
 | 原生导出、校验定制 MP4 | Python 3 和 FFmpeg，需含 ffprobe、libx264、AAC 和支持 `reset_sar` 的 scale 滤镜。建议 FFmpeg 8 |
-| 运行 Skill 脚本 | Python 3.9+。拼图预览另需 Pillow，视频抽帧需 FFmpeg |
-| 运行完整测试 | Python 3.11+、含 libx265 的 FFmpeg、可用的 macOS 图形会话 |
+| 粗剪 Skill | Python 3.9+。运行 `zsh Scripts/install-skill.sh` 关联本机 Codex，已有同名技能会保留。拼图预览另需 Pillow，视频抽帧需 FFmpeg |
+| 完整测试 | Python 3.11+、含 libx265 的 FFmpeg、可用的 macOS 图形会话 |
 
-已使用 Homebrew 的用户可运行 `brew install python ffmpeg`。`python3 -B Scripts/doctor.py` 会报告可用功能，检查过程不枚举素材或账号。
+使用 Homebrew 时可运行 `brew install python ffmpeg`。`python3 -B Scripts/doctor.py` 检查环境，`zsh Tests/run.sh` 运行合成素材回归。查询命令行选项请运行 `"./我的影像库.app/Contents/MacOS/FilmLibrary" help`。
 
-## 第一次导入
+## 隐私与反馈
 
-打开「导入素材」，选择来源并填写同一个事件名，例如“周末散步”。
+应用没有遥测或项目上传入口。构建采用本机临时签名，重建后可能需要重新授予照片权限。原片、缩略图、交接单、CSV 和剪辑记录可能含私人信息，请分开保管源码、素材库和剪辑工作目录。使用外部助手前请确认素材处理范围。[查看隐私说明](SECURITY.md)
 
-| 来源 | 操作与边界 |
-| --- | --- |
-| iPhone 照片 | Mac「照片」中按起止日期读取。可点「本周」和「先查数量」，默认取 `IMG_` 开头的视频。云端原件可能需要通过 iCloud 下载 |
-| DJI Pocket、Action、Nano | 连接相机并选择文件传输，或插入存储卡。Mac 挂载带 `DCIM` 的存储卷后，选择该卷并点「先查数量」。原片校验复制到本机 |
-| 其他相机或已有目录 | 选「本地文件夹」，可自定义设备名。固定硬盘可原位引用。对存储卡或临时目录，请取消勾选「只建立索引」 |
+如果它帮你省下了一次手动整理，欢迎点右上角 **Star**。用过真实相机的话，也欢迎[报告机型和连接结果](https://github.com/Ethan-NYT3/vlog-library/issues/new?template=camera.yml)，成功和失败都很有用。请勿附带私人素材、路径或序列号。
 
-相机入口默认筛选 DJI 和 OSMO 命名的原片。自定义前缀请先核对卷，再勾选「包含其他文件名」。遇到多个来源必须明确选卷。没有可靠型号线索时只标为 `DJI`，可以单条或批量更正设备。已有库不会自动重命名或移动。
-
-支持 MP4、MOV、M4V、JPEG、HEIC、HEIF、PNG、TIFF 等常见格式，解码能力取决于 macOS。跳过 LRF、THM、SRT 等伴随文件。仅提供本机可读取的卷和文件夹导入，不提供设备遥控、无线同步、RAW 冲洗或全景拼接。Pocket 和 Action 的回归测试使用模拟卡与合成元数据，实机取决于机型、固件和挂载方式。可参考 [DJI 导出指引](https://repair.dji.com/help/content?customId=01700009294&lang=en&paperDocType=ARTICLE&re=US&spaceId=17) 和 [Pocket 3 常见问题](https://www.dji.com/osmo-pocket-3/faq)。
-
-## 试用与交接
-
-- [用生成的测试素材试用](docs/guide.md#用合成素材试用)。全程无需连接相机或授权照片。
-- 在应用中选片、标记精选或拒选。生成交接单后，把完整的 `FL-` 编号交给同一台 Mac 上的粗剪助手。最近一次导入和最近一次交接是两个范围。
-- 可选运行 `zsh Scripts/install-skill.sh`，把仓库内的 Skill 链接到本机 Codex 技能目录。已有同名技能会保留。也可以直接用 [命令行脚本](skills/vlog-roughcut/references/library.md)。
-- 在项目目录运行 `"./我的影像库.app/Contents/MacOS/FilmLibrary" help` 查看命令。设备、库目录、筛选和导出示例见[使用指南](docs/guide.md)。
-
-## 数据与验证
-
-默认库在 `~/Movies/我的影像库`。可以用绝对路径环境变量 `VLOG_LIBRARY_HOME` 另选目录。原位引用依赖源盘保持可用。请独立备份影像库和引用的原片，校验复制完成前保留相机或手机原件。
-
-应用没有账号、遥测或项目上传入口。原片、缩略图、交接单、索引、CSV 和剪辑记录均可能含私人信息。请将影像库与工作目录放在源码目录之外。启用外部剪辑助手前请确认素材处理范围。详见[隐私与安全](SECURITY.md)。
-
-```sh
-python3 -B Scripts/release.py --check
-zsh Tests/run.sh
-```
-
-见[贡献与验证说明](CONTRIBUTING.md)和[更新记录](CHANGELOG.md)。项目按 [Apache License 2.0](LICENSE) 提供，专利许可见第 3 条。第三方工具由使用者自行安装，遵循各自许可。本项目独立开发，与 Apple、DJI 等厂商无隶属关系。
+[贡献指南](CONTRIBUTING.md) · [更新记录](CHANGELOG.md) · [Apache License 2.0](LICENSE)（专利许可见第 3 条）。第三方工具各自授权。本项目独立开发，与 Apple、DJI 等厂商无隶属关系。
